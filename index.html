@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141210">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>SCA · Контроль входу</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Unbounded:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<header class="bar">
+  <div class="logo"><span class="sca">SCA</span><span class="logo-sub">Door control</span></div>
+  <button class="bar-btn" id="btnSettings" aria-label="Налаштування">Налашт.</button>
+</header>
+
+<!-- ЕКРАН 1: вхід -->
+<main class="screen" id="scrLogin" hidden>
+  <div class="sheet">
+    <p class="label">FILE 000 · Допуск персоналу</p>
+    <h1 class="h1">Контроль<br>входу</h1>
+    <p class="muted">Сканер квитків Secret Concert Agency. Працює через API Numotamo.</p>
+
+    <form id="loginForm" class="form">
+      <label class="field">
+        <span class="label">Ключ доступу API Numotamo</span>
+        <input id="inToken" type="password" autocomplete="off" spellcheck="false" placeholder="вставте ключ">
+      </label>
+      <p class="hint">Ключ зберігається лише на цьому пристрої.</p>
+      <button class="btn btn-primary" type="submit">Увійти</button>
+      <button class="btn btn-secondary" type="button" id="btnDemo">Демо-режим без API</button>
+    </form>
+  </div>
+</main>
+
+<!-- ЕКРАН 2: вибір події -->
+<main class="screen" id="scrEvents" hidden>
+  <div class="sheet">
+    <p class="label">FILE 001 · Подія</p>
+    <h2 class="h2">Оберіть подію</h2>
+    <ul class="events" id="eventList"></ul>
+  </div>
+</main>
+
+<!-- ЕКРАН 3: сканер -->
+<main class="screen scan" id="scrScan" hidden>
+  <div class="scan-head">
+    <div>
+      <p class="label" id="modeLabel">Live</p>
+      <p class="event-name" id="eventName">Усі події</p>
+    </div>
+    <div class="counter"><span id="cntOk">0</span><span class="label">допущено</span></div>
+  </div>
+
+  <div class="viewfinder" id="viewfinder">
+    <video id="video" playsinline muted></video>
+    <div class="frame"><i></i><i></i><i></i><i></i></div>
+    <div class="cam-msg" id="camMsg">
+      <p>Камера вимкнена</p>
+      <button class="btn btn-primary" id="btnCam">Увімкнути камеру</button>
+    </div>
+  </div>
+
+  <form class="manual" id="manualForm">
+    <label class="field">
+      <span class="label">Код вручну</span>
+      <input id="inCode" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="номер квитка">
+    </label>
+    <button class="btn btn-secondary" type="submit">Перевірити</button>
+  </form>
+
+  <section class="log">
+    <div class="log-head">
+      <p class="label">Журнал зміни</p>
+      <p class="label" id="cntAll">0 сканувань</p>
+    </div>
+    <ol id="logList"></ol>
+  </section>
+</main>
+
+<!-- Результат на весь екран -->
+<div class="result" id="result" hidden role="alert" aria-live="assertive">
+  <div class="stamp" id="resStamp">ДОПУСК<br>ВІДКРИТО</div>
+  <p class="res-title" id="resTitle"></p>
+  <dl class="res-info" id="resInfo"></dl>
+  <p class="res-code" id="resCode"></p>
+  <button class="btn btn-ink" id="btnNext">Наступний →</button>
+</div>
+
+<!-- Налаштування -->
+<dialog id="dlgSettings">
+  <form method="dialog" class="sheet">
+    <p class="label">Налаштування</p>
+    <p class="muted" id="setInfo"></p>
+    <label class="check"><input type="checkbox" id="optSound" checked> Звук</label>
+    <label class="check"><input type="checkbox" id="optVibe" checked> Вібрація</label>
+    <label class="check"><input type="checkbox" id="optAuto" checked> Автоматично до наступного через 2,5 с</label>
+    <button class="btn btn-secondary" value="event" id="btnChangeEvent">Змінити подію</button>
+    <button class="btn btn-secondary" value="clear">Очистити журнал</button>
+    <button class="btn btn-secondary" value="logout">Вийти</button>
+    <button class="btn btn-primary" value="close">Готово</button>
+  </form>
+</dialog>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
